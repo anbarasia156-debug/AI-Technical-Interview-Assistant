@@ -1,0 +1,83 @@
+{
+  "coding_problems": [
+    {
+      "id": "CP-01",
+      "topic": "Arrays",
+      "difficulty": "Easy",
+      "title": "Two Sum Indices",
+      "prompt": "Given a list of integers and a target, return indices of two numbers that sum to target.",
+      "expected_keywords": ["dict", "hashmap", "enumerate", "target"],
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)",
+      "sample_solution": "def two_sum(nums, target):\n    seen = {}\n    for i, n in enumerate(nums):\n        if target - n in seen:\n            return [seen[target - n], i]\n        seen[n] = i"
+    },
+    {
+      "id": "CP-02",
+      "topic": "Strings",
+      "difficulty": "Easy",
+      "title": "Valid Anagram",
+      "prompt": "Check whether two strings are anagrams of each other.",
+      "expected_keywords": ["counter", "sorted", "len", "frequency"],
+      "time_complexity": "O(n)",
+      "space_complexity": "O(1)",
+      "sample_solution": "from collections import Counter\ndef is_anagram(s, t):\n    return Counter(s) == Counter(t)"
+    },
+    {
+      "id": "CP-03",
+      "topic": "Hash Maps",
+      "difficulty": "Medium",
+      "title": "Group Anagrams",
+      "prompt": "Group strings that are anagrams into sublists.",
+      "expected_keywords": ["defaultdict", "tuple", "sorted", "append"],
+      "time_complexity": "O(n * k log k)",
+      "space_complexity": "O(n * k)",
+      "sample_solution": "from collections import defaultdict\ndef group_anagrams(words):\n    groups = defaultdict(list)\n    for w in words:\n        groups[tuple(sorted(w))].append(w)\n    return list(groups.values())"
+    },
+    {
+      "id": "CP-04",
+      "topic": "Trees",
+      "difficulty": "Medium",
+      "title": "Max Depth of Binary Tree",
+      "prompt": "Return the maximum depth of a binary tree.",
+      "expected_keywords": ["root", "max", "left", "right", "return"],
+      "time_complexity": "O(n)",
+      "space_complexity": "O(h)",
+      "sample_solution": "def max_depth(root):\n    if not root:\n        return 0\n    return 1 + max(max_depth(root.left), max_depth(root.right))"
+    },
+    {
+      "id": "CP-05",
+      "topic": "Dynamic Programming",
+      "difficulty": "Hard",
+      "title": "Coin Change Minimum",
+      "prompt": "Find the fewest coins needed to make up a given amount.",
+      "expected_keywords": ["dp", "min", "amount", "coin", "inf"],
+      "time_complexity": "O(amount * len(coins))",
+      "space_complexity": "O(amount)",
+      "sample_solution": "def coin_change(coins, amount):\n    dp = [amount + 1] * (amount + 1)\n    dp[0] = 0\n    for a in range(1, amount + 1):\n        for c in coins:\n            if a >= c:\n                dp[a] = min(dp[a], 1 + dp[a - c])\n    return dp[amount] if dp[amount] <= amount else -1"
+    }
+  ],
+  "system_design": [
+    {
+      "id": "SD-01",
+      "title": "URL Shortener",
+      "key_components": ["API Gateway", "Base62 Encoder", "Redis Cache", "Sharded DB", "Rate Limiter"]
+    },
+    {
+      "id": "SD-02",
+      "title": "Notification Service",
+      "key_components": ["Message Queue", "Worker Pool", "Retry/DLQ", "Template Engine", "User Preferences"]
+    }
+  ],
+  "tech_concepts": [
+    {
+      "topic": "Python",
+      "question": "Explain list vs generator and when to use each.",
+      "key_points": ["Eager vs lazy evaluation", "Memory footprint", "Single-pass iteration"]
+    },
+    {
+      "topic": "SQL & Indexing",
+      "question": "How does a B-Tree index speed up SELECT queries and affect writes?",
+      "key_points": ["Logarithmic lookup", "Index maintenance overhead", "Composite index order"]
+    }
+  ]
+}
